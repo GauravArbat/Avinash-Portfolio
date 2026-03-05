@@ -2,17 +2,26 @@
    CSS CUSTOM VARIABLES (Design Tokens)
    ========================================================================== */
 :root {
-    --bg-dark: #050505;
-    --bg-gradient-1: #0a0a0a;
-    --bg-gradient-2: #111111;
-    --primary: #00ffcc;
-    --secondary: #b026ff;
-    --text-main: #ffffff;
-    --text-muted: #a0a0a0;
-    --surface: #121212;
-    --surface-border: rgba(255, 255, 255, 0.08);
-    --glass-bg: rgba(10, 10, 10, 0.7);
-    --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.8);
+    --bg-dark: #0f172a;
+    /* Deep slate blue background */
+    --bg-gradient-1: #1e293b;
+    --bg-gradient-2: #020617;
+    --primary: #06b6d4;
+    /* Vibrant cyan */
+    --secondary: #8b5cf6;
+    /* Soft violet/purple */
+    --text-main: #f8fafc;
+    /* Off-white text */
+    --text-muted: #94a3b8;
+    /* Slate gray text */
+    --surface: #1e293b;
+    /* Dark slate cards */
+    --surface-border: rgba(255, 255, 255, 0.1);
+    /* Subtle light border */
+    --glass-bg: rgba(15, 23, 42, 0.85);
+    /* Frosty dark nav */
+    --shadow-3d: 0 10px 30px rgba(0, 0, 0, 0.5);
+    /* Deeper shadow for dark mode */
     --mouse-x: 0deg;
     --mouse-y: 0deg;
 }
@@ -74,15 +83,18 @@ body {
     bottom: -100px;
     right: -100px;
     animation-delay: -5s;
+    opacity: 0.3;
 }
 
 .orb-3 {
     width: 400px;
     height: 400px;
-    background: #0055ff;
+    background: #FF719A;
+    /* kept warm accent orb */
     top: 30%;
     left: 40%;
     animation-delay: -10s;
+    opacity: 0.25;
 }
 
 @keyframes drift {
@@ -111,7 +123,9 @@ body {
     text-transform: uppercase;
     letter-spacing: 2px;
     font-weight: 800;
-    text-shadow: 2px 2px 0px var(--secondary), -2px -2px 0px var(--primary);
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .section-desc {
@@ -153,7 +167,6 @@ a {
 
 .logo .dot {
     color: var(--primary);
-    text-shadow: 0 0 10px var(--primary);
 }
 
 .nav-links {
@@ -207,13 +220,11 @@ a {
 }
 
 .hero-title {
-    font-size: 5rem;
+    font-size: 4rem;
     font-weight: 800;
-    line-height: 1;
+    line-height: 1.1;
     margin-bottom: 20px;
-    background: linear-gradient(45deg, #fff, #888);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-main);
     animation: slideIn 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -235,19 +246,21 @@ a {
 }
 
 .badge {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--surface-border);
     padding: 8px 16px;
     border-radius: 30px;
     font-size: 0.9rem;
-    backdrop-filter: blur(5px);
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    font-weight: 600;
+    color: var(--primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
 .badge:hover {
     transform: translateY(-5px);
     border-color: var(--primary);
-    box-shadow: 0 10px 20px rgba(0, 255, 204, 0.2);
+    box-shadow: 0 10px 15px rgba(6, 182, 212, 0.2);
 }
 
 .hero-desc {
@@ -290,31 +303,33 @@ a {
     border-radius: 8px;
     background: var(--primary);
     color: var(--bg-dark);
+    /* dark text on bright button */
     transform: translateZ(0);
     transition: transform 0.2s cubic-bezier(.3, .7, .4, 1);
-    box-shadow: 0 6px 0 #00997a;
+    box-shadow: 0 6px 0 #0891b2;
+    /* darker cyan shadow */
 }
 
 .btn-3d:hover .btn-front {
     transform: translateY(-5px);
-    box-shadow: 0 11px 0 #00997a, 0 15px 20px rgba(0, 255, 204, 0.4);
+    box-shadow: 0 11px 0 #0891b2, 0 15px 20px rgba(6, 182, 212, 0.4);
 }
 
 .btn-3d:active .btn-front {
     transform: translateY(0);
-    box-shadow: 0 0 0 #00997a;
+    box-shadow: 0 0 0 #0891b2;
 }
 
 .btn-glow {
     background: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--secondary);
-    box-shadow: 0 0 15px rgba(176, 38, 255, 0.2), inset 0 0 15px rgba(176, 38, 255, 0.1);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.1), inset 0 0 15px rgba(6, 182, 212, 0.05);
 }
 
 .btn-glow:hover {
-    background: rgba(176, 38, 255, 0.1);
-    box-shadow: 0 0 25px rgba(176, 38, 255, 0.5), inset 0 0 20px rgba(176, 38, 255, 0.4);
+    background: rgba(6, 182, 212, 0.1);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.4), inset 0 0 20px rgba(6, 182, 212, 0.2);
     text-shadow: 0 0 5px #fff;
 }
 
@@ -365,6 +380,7 @@ a {
     z-index: -1;
     filter: blur(25px);
     opacity: 0.5;
+    /* stronger glow for dark mode */
     animation: pulseGlow 4s linear infinite alternate;
 }
 
@@ -392,9 +408,9 @@ a {
     position: absolute;
     width: 220px;
     height: 220px;
-    border: 2px solid rgba(0, 255, 204, 0.2);
-    background: rgba(0, 255, 204, 0.02);
-    box-shadow: 0 0 40px rgba(0, 255, 204, 0.1) inset;
+    border: 2px solid rgba(6, 182, 212, 0.3);
+    background: rgba(6, 182, 212, 0.05);
+    box-shadow: 0 0 40px rgba(6, 182, 212, 0.1) inset;
 }
 
 .front {
@@ -529,7 +545,7 @@ section {
     border-radius: 15px;
     transform-style: preserve-3d;
     transition: all 0.5s ease;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-3d);
 }
 
 .skill-content h3 {
@@ -542,12 +558,12 @@ section {
 .skill-card-3d:hover .skill-content {
     transform: rotateX(-15deg) rotateY(15deg) translateZ(20px);
     border-color: var(--primary);
-    box-shadow: -15px 15px 30px rgba(0, 255, 204, 0.15);
+    box-shadow: -15px 15px 30px rgba(6, 182, 212, 0.2);
 }
 
 .skill-card-3d:hover .skill-content h3 {
     color: var(--primary);
-    text-shadow: 0 0 10px var(--primary);
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
 }
 
 /* HOBBIES - 3D Fold Grid */
@@ -563,7 +579,7 @@ section {
 }
 
 .hobby-content {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(0, 0, 0, 0.4) 100%);
+    background: var(--surface);
     border: 1px solid var(--surface-border);
     height: 100%;
     padding: 30px;
@@ -575,6 +591,7 @@ section {
     text-align: center;
     transform-style: preserve-3d;
     transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-3d);
 }
 
 .hobby-content h3 {
@@ -592,7 +609,7 @@ section {
 .hobby-card-3d:hover .hobby-content {
     transform: rotateX(20deg) scale(1.05);
     border-color: var(--secondary);
-    box-shadow: 0 30px 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(176, 38, 255, 0.15);
+    box-shadow: 0 30px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(139, 92, 246, 0.15);
 }
 
 /* PROJECTS - 3D Pop Card */
@@ -617,9 +634,9 @@ section {
 }
 
 .project-card-3d:hover .project-card-inner {
-    transform: rotateY(-10deg) rotateX(10deg) translateZ(30px);
-    box-shadow: -20px 20px 50px rgba(0, 0, 0, 0.9);
-    border-color: rgba(255, 255, 255, 0.2);
+    transform: rotateY(-5deg) rotateX(5deg) translateZ(20px);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8);
+    border-color: var(--primary);
 }
 
 .project-img-container {
@@ -652,6 +669,8 @@ section {
     width: 100%;
     height: 100%;
     background: linear-gradient(to top, var(--surface), transparent);
+    pointer-events: none;
+    /* Let clicks pass through to iframe */
 }
 
 .project-card-3d:hover .project-img-container img {
@@ -698,13 +717,14 @@ section {
 }
 
 .edu-content {
-    background: linear-gradient(90deg, var(--surface) 0%, rgba(20, 20, 20, 0.8) 100%);
+    background: var(--surface);
     border: 1px solid var(--surface-border);
     padding: 50px;
     border-radius: 20px;
     text-align: center;
     transform-style: preserve-3d;
     transition: all 0.5s ease;
+    box-shadow: var(--shadow-3d);
 }
 
 .edu-icon {
@@ -728,7 +748,7 @@ section {
 
 .education-card-3d:hover .edu-content {
     transform: rotateX(-10deg) translateY(-10px);
-    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
     border-bottom: 2px solid var(--primary);
 }
 
@@ -757,6 +777,7 @@ section {
     overflow: hidden;
     transform-style: preserve-3d;
     transition: transform 0.4s ease, border-color 0.4s ease;
+    box-shadow: var(--shadow-3d);
 }
 
 .contact-icon {
@@ -778,7 +799,8 @@ section {
     position: absolute;
     bottom: -50px;
     background: var(--primary);
-    color: #000;
+    color: var(--bg-dark);
+    /* dark text on cyan background */
     width: 100%;
     text-align: center;
     padding: 12px 0;
@@ -790,7 +812,7 @@ section {
 .contact-card-3d:hover .contact-content {
     transform: translateZ(20px) rotateX(15deg);
     border-color: var(--primary);
-    box-shadow: 0 20px 30px rgba(0, 255, 204, 0.15);
+    box-shadow: 0 20px 30px rgba(6, 182, 212, 0.2);
 }
 
 .contact-card-3d:hover .contact-icon {
@@ -805,7 +827,7 @@ section {
 .footer {
     text-align: center;
     padding: 40px;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--surface);
     color: var(--text-muted);
     border-top: 1px solid var(--surface-border);
     position: relative;
@@ -829,11 +851,20 @@ section {
     }
 
     .hero-title {
-        font-size: 3.5rem;
+        font-size: 3rem;
     }
 
     .hero-buttons {
         justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
     }
 
     .role-badges {
@@ -845,12 +876,44 @@ section {
     }
 
     .hero-image-container {
-        height: 400px;
-        margin-top: 60px;
+        height: 350px;
+        margin-top: 40px;
     }
 
     .img-wrapper-3d {
-        width: 300px;
+        width: 250px;
+        height: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .about-inner {
+        padding: 30px 20px;
+        font-size: 1.1rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 15px;
+    }
+
+    .hobbies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-img-container {
         height: 300px;
+    }
+
+    .edu-content {
+        padding: 30px 20px;
+    }
+
+    .edu-content h3 {
+        font-size: 1.8rem;
     }
 }
